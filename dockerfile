@@ -1,4 +1,3 @@
 FROM listmonk/listmonk:latest
 
-# Force listmonk to upgrade/install schemas using environment variables on startup
-CMD ["--upgrade", "--yes"]
+CMD [sh, -c, "./listmonk --install --idempotent --yes --config '' && ./listmonk --upgrade --yes --config '' && ./listmonk --config ''"]
